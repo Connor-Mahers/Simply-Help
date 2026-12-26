@@ -7,7 +7,7 @@ A complete, responsive static marketing site. Your supplied three PNG logos are 
 1. Extract the ZIP.
 2. Open index.html in your web browser.
 3. To test over HTTP, open a terminal in the extracted folder and run `python -m http.server 8000`, then visit http://localhost:8000.
-4. The enquiry form can prepare and copy a local draft. It cannot send anything in pre-launch mode.
+4. Both the enquiry form and Simply Custom quotation form can prepare and copy local drafts. It cannot send anything in pre-launch mode.
 
 ## Email setup
 
@@ -16,7 +16,7 @@ When the domain is validated and your mailbox has been created and tested:
 1. Open js/config.js in a text editor.
 2. Set businessEmail to your actual mailbox (e.g. hello@simplyhelp.co.uk, only if that address has been created).
 3. Complete the launch checklist below.
-4. Set enquiriesEnabled to true. The email link and draft-to-email action will then appear.
+4. Set enquiriesEnabled to true. The email link and draft-to-email actions will then appear on both forms.
 5. Test from desktop and mobile. The visitor opens their own mail app and manually sends the message. There is no form delivery server, automated email system or database.
 
 Never place a mailbox password, secret token or API key in the repository.
@@ -24,12 +24,16 @@ Never place a mailbox password, secret token or API key in the repository.
 ## Review before going live
 
 - Confirm the domain registration and check the business name/trademark position.
-- Review all service descriptions, operating hours and exclusions. The prices and included hours (£199/5, £399/12, £699/25) reproduce the proposed working packages and are not final; approve or edit the pricing section, including applicable taxes and terms.
+- Review all service descriptions, operating hours and exclusions. The agreed working prices are £199/5 hours, £399/12 hours, £699/25 hours and £45/hour pay as you go, plus bespoke quotes. Confirm tax treatment and final service terms before launch.
 - Replace privacy.html's pre-launch explanation with your complete privacy notice, including business identity, contact details, host/email providers and appropriate UK privacy information. Review service agreements and data handling arrangements before processing any client customer information.
 - Add required business details and terms to the footer once they are known. Do not claim limited-company status unless actually registered.
 - Set the verified business email and enable enquiries only when the above is complete.
 - Remove the noindex,nofollow meta tags from index.html and the final privacy.html when intentionally launching. Add a canonical URL and full social preview metadata when the final domain is connected.
 - Test the business email, mobile navigation and contact links after deployment.
+
+## Updating the existing repository
+
+The pricing update ZIP contains only changed files. Extract it and upload its contents into the repository root, preserving the css and js folder paths. Existing assets and js/config.js remain unchanged. Commit the changes and check both forms in preview mode.
 
 ## Put the source on GitHub
 
@@ -53,7 +57,7 @@ Nothing is deployed by this ZIP.
 
 ## Main files
 
-- index.html — homepage, services, about, process, proposed pricing, FAQ and enquiry
+- index.html — homepage, services, about, process, pricing, FAQ, custom quote and enquiry
 - privacy.html — pre-launch privacy placeholder (replace before going live)
 - 404.html — page not found, intended for the live custom-domain root
 - css/site.css — styling, responsive layout and brand colours

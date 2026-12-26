@@ -214,3 +214,30 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--pink);outline-of
 }
 @media(max-width:340px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.35rem}.button{padding:12px 16px}.footer-main{gap:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Pricing and bespoke quotation additions */
+.pricing-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pricing-grid .price-card{padding:24px 21px}
+.pricing-grid .price-card.featured{padding:23px 20px}
+.price-card .custom-price{font-size:2.05rem;letter-spacing:-.045em;min-height:60px;display:flex;align-items:center}
+.custom-card{background:#fff;border-style:dashed}
+.payg-card{display:grid;grid-template-columns:minmax(155px,.65fr) minmax(0,1.8fr) auto;align-items:center;gap:25px;border:1px solid var(--rose-line);border-radius:20px;padding:25px 27px;background:#fff;margin-top:20px}
+.payg-price{font-family:var(--heading);font-size:2.3rem;line-height:1.35;font-weight:700;letter-spacing:-.05em}
+.payg-price span{font:400 .9rem var(--body);letter-spacing:0;color:var(--muted)}
+.payg-card p,.package-benefits p{font-size:.93rem;color:var(--muted)}
+.payg-card p+p{margin-top:7px}
+.package-benefits{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+.package-benefits h3{font-size:1.13rem;margin-bottom:7px}
+.quote-section{background:#f8f7f5}
+.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.quote-copy{position:sticky;top:116px}
+.quote-copy h2{margin-bottom:18px}
+.quote-copy>p:not(.label){color:var(--muted)}
+.quote-card{border:1px solid var(--line);box-shadow:0 12px 32px #2934470a}
+.quote-card .form-note a{text-decoration:underline}
+#quote-form .button{width:100%}
+.draft-panel{border-top:1px solid var(--line);padding-top:19px;margin-top:21px}
+.draft-panel textarea{margin-top:8px}
+@media(max-width:1100px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-grid{gap:40px}}
+@media(max-width:850px){.quote-grid{grid-template-columns:1fr;gap:26px}.quote-copy{position:static}.payg-card{grid-template-columns:1fr;gap:16px}.payg-card .button{justify-self:start}}
+@media(max-width:540px){.pricing-grid,.package-benefits{grid-template-columns:1fr}.package-benefits{gap:20px}.payg-card{padding:23px}.payg-card .button{width:100%}.pricing-grid .price-card{padding:24px}.pricing-grid .price-card.featured{padding:23px}.price-card .custom-price{min-height:0}}
