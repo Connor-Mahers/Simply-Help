@@ -135,54 +135,50 @@
         <div class="quote-copy"><p class="label">Simply Custom</p><h2>Let's build <span>your support.</span></h2><p>Tell us what you have in mind and we'll put together a personalised, no-obligation quote for you.</p><ul class="check-list"><li>Flexible hours and service arrangements</li><li>Remote or local in-person assistance</li><li>A quote based on your actual requirements</li></ul></div>
         <div class="contact-card quote-card">
           <h3>Request a custom quote</h3>
-          <p id="quote-contact-status" class="contact-status">Quote requests will open once our business email is ready. For now, you can preview a draft using fictional details.</p>
-          <noscript><p>JavaScript is needed to prepare a draft quote request.</p></noscript>
-          <form id="quote-form" hidden method="post" autocomplete="off">
+          <p id="quote-contact-status" class="contact-status">Tell us what you need and we’ll get back to you with a personalised quote.</p>
+          <noscript><p>The form requires JavaScript. Email us directly at <a href="mailto:contactus@simplyhelp.co.uk">contactus@simplyhelp.co.uk</a>.</p></noscript>
+          <form id="quote-form" hidden method="post">
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
             <div class="fields">
-              <label for="quote-name">Your name</label><input id="quote-name" type="text" maxlength="100" required placeholder="Name">
-              <label for="quote-email">Email address</label><input id="quote-email" type="email" maxlength="200" required placeholder="you@example.com">
-              <label for="quote-organisation">Business / organisation <small>(optional)</small></label><input id="quote-organisation" type="text" maxlength="100" placeholder="If applicable">
-              <label for="quote-phone">Phone number <small>(optional)</small></label><input id="quote-phone" type="tel" maxlength="40">
-              <label for="quote-type">Who is the support for?</label><select id="quote-type" required><option value="">Select an option</option><option>Business</option><option>Self-employed</option><option>Private individual</option></select>
-              <label for="quote-service">Service required</label><select id="quote-service" required><option value="">Select a service</option><option>Telephone support</option><option>Email and online support</option><option>Administration</option><option>Automation</option><option>Multiple services</option><option>Other / not sure</option></select>
-              <label for="quote-delivery">How would you like support?</label><select id="quote-delivery" required><option value="">Choose an option</option><option>Remote (UK-wide)</option><option>In person (Hull and surrounding areas)</option><option>Combination of both</option><option>Not sure yet</option></select>
-              <label for="quote-hours">Estimated hours / frequency <small>(optional)</small></label><input id="quote-hours" type="text" maxlength="100" placeholder="e.g. 10 hours a week or one-off task">
-              <label for="quote-timescale">Preferred start date or timescale <small>(optional)</small></label><input id="quote-timescale" type="text" maxlength="100" placeholder="e.g. next month">
-              <label for="quote-requirements">Tell us what you need</label><textarea id="quote-requirements" rows="5" maxlength="1200" required placeholder="What would you like us to help with?"></textarea>
+              <label for="quote-name">Your name</label><input id="quote-name" name="name" autocomplete="name" type="text" maxlength="100" required placeholder="Name">
+              <label for="quote-email">Email address</label><input id="quote-email" name="email" autocomplete="email" type="email" maxlength="200" required placeholder="you@example.com">
+              <label for="quote-organisation">Business / organisation <small>(optional)</small></label><input id="quote-organisation" name="organisation" type="text" maxlength="100" placeholder="If applicable">
+              <label for="quote-phone">Phone number <small>(optional)</small></label><input id="quote-phone" name="phone" type="tel" maxlength="40">
+              <label for="quote-type">Who is the support for?</label><select id="quote-type" name="customer_type" required><option value="">Select an option</option><option>Business</option><option>Self-employed</option><option>Private individual</option></select>
+              <label for="quote-service">Service required</label><select id="quote-service" name="service" required><option value="">Select a service</option><option>Telephone support</option><option>Email and online support</option><option>Administration</option><option>Automation</option><option>Multiple services</option><option>Other / not sure</option></select>
+              <label for="quote-delivery">How would you like support?</label><select id="quote-delivery" name="delivery" required><option value="">Choose an option</option><option>Remote (UK-wide)</option><option>In person (Hull and surrounding areas)</option><option>Combination of both</option><option>Not sure yet</option></select>
+              <label for="quote-hours">Estimated hours / frequency <small>(optional)</small></label><input id="quote-hours" name="hours_frequency" type="text" maxlength="100" placeholder="e.g. 10 hours a week or one-off task">
+              <label for="quote-timescale">Preferred start date or timescale <small>(optional)</small></label><input id="quote-timescale" name="timescale" type="text" maxlength="100" placeholder="e.g. next month">
+              <label for="quote-requirements">Tell us what you need</label><textarea id="quote-requirements" name="requirements" rows="5" maxlength="1200" required placeholder="What would you like us to help with?"></textarea>
             </div>
-            <p class="form-note">Please do not enter sensitive information, passwords or customer data. This creates a draft in your browser, not an automatic submission. <a href="privacy.html">Website privacy.</a></p>
-            <button id="quote-prepare" class="button primary" type="submit">Prepare quote request <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Please do not enter sensitive information, passwords or customer data. By submitting, your information is sent to Simply Help via Web3Forms to respond to your request. <a href="privacy.html">Website privacy.</a></p>
+            <button id="quote-prepare" class="button primary" type="submit">Send quote request <span aria-hidden="true">↗</span></button>
           </form>
-          <div id="quote-draft-panel" class="draft-panel" hidden>
-            <label for="quote-draft-text">Your quote request</label><textarea id="quote-draft-text" rows="9" readonly></textarea>
-            <div class="draft-actions"><button id="quote-copy-draft" class="button outline" type="button">Copy draft</button><a id="quote-send-draft" class="button primary" hidden>Open email <span aria-hidden="true">↗</span></a></div>
-            <p id="quote-draft-status" class="form-note" role="status" aria-live="polite"></p>
-          </div>
+          <div id="quote-form-status" class="submission-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </div>
       </div>
     </section>
     <section class="contact-section section" id="contact">
       <div class="wrap contact-grid">
-        <div class="contact-copy"><p class="label">Get in touch</p><h2>Let's take something<br> <span>off your plate.</span></h2><p>Tell us what you need help with. We'll start with a conversation and work out a suitable plan from there.</p><p class="contact-location">Remote support across the UK · In-person assistance in Hull and surrounding areas by arrangement.</p><a id="direct-email" class="email-link" hidden></a></div>
+        <div class="contact-copy"><p class="label">Get in touch</p><h2>Let's take something<br> <span>off your plate.</span></h2><p>Tell us what you need help with. We'll start with a conversation and work out a suitable plan from there.</p><p class="contact-location">Remote support across the UK · In-person assistance in Hull and surrounding areas by arrangement.</p><a id="direct-email" class="email-link" href="mailto:contactus@simplyhelp.co.uk">contactus@simplyhelp.co.uk</a></div>
         <div class="contact-card">
           <h3>Tell us what you need</h3>
-          <p id="contact-status" class="contact-status">Enquiries will open once our business email is ready. You can preview your enquiry below using fictional details.</p>
-          <noscript><p>JavaScript is needed to prepare an enquiry. Business email is not yet configured.</p></noscript>
-          <form id="enquiry-form" method="post" hidden autocomplete="off">
+          <p id="contact-status" class="contact-status">Send us a message and we’ll be in touch to discuss your needs.</p>
+          <noscript><p>The form requires JavaScript. Email us directly at <a href="mailto:contactus@simplyhelp.co.uk">contactus@simplyhelp.co.uk</a>.</p></noscript>
+          <form id="enquiry-form" method="post" hidden>
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
             <div class="fields">
-              <label for="business-name">Business or organisation <small>(optional)</small></label><input id="business-name" type="text" maxlength="100" placeholder="Your business, if applicable">
-              <label for="service-interest">What do you need help with?</label><select id="service-interest" required><option value="">Choose a service</option><option>Telephone support</option><option>Email and online support</option><option>Business administration</option><option>Automation</option><option>Multiple services</option><option>Not sure yet</option></select>
-              <label for="package-interest">Package of interest <small>(optional)</small></label><select id="package-interest"><option value="">Not sure yet</option><option>Simply Starter</option><option>Simply Business</option><option>Simply Complete</option><option>Pay as you go</option><option>Simply Custom</option></select>
-              <label for="message">How can we help? <small>(optional)</small></label><textarea id="message" rows="3" maxlength="600" placeholder="A brief overview of the help you need…"></textarea>
+              <label for="enquiry-name">Your name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Name">
+              <label for="enquiry-email">Email address</label><input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com">
+              <label for="business-name">Business or organisation <small>(optional)</small></label><input id="business-name" name="organisation" type="text" maxlength="100" placeholder="Your business, if applicable">
+              <label for="service-interest">What do you need help with?</label><select id="service-interest" name="service" required><option value="">Choose a service</option><option>Telephone support</option><option>Email and online support</option><option>Business administration</option><option>Automation</option><option>Multiple services</option><option>Not sure yet</option></select>
+              <label for="package-interest">Package of interest <small>(optional)</small></label><select id="package-interest" name="package"><option value="">Not sure yet</option><option>Simply Starter</option><option>Simply Business</option><option>Simply Complete</option><option>Pay as you go</option><option>Simply Custom</option></select>
+              <label for="message">How can we help? <small>(optional)</small></label><textarea id="message" name="message" rows="3" maxlength="600" placeholder="A brief overview of the help you need…"></textarea>
             </div>
-            <p class="form-note">Please don't enter sensitive details or customer data. This makes a draft in your browser and does not submit anything to a server.</p>
-            <button id="prepare" class="button primary" type="button">Prepare enquiry <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Please don’t include sensitive details, passwords or customer data. Your enquiry is sent to Simply Help via Web3Forms. <a href="privacy.html">Website privacy.</a></p>
+            <button id="prepare" class="button primary" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
           </form>
-          <div id="draft-panel" hidden>
-            <label for="draft-text">Your enquiry draft</label><textarea id="draft-text" rows="6" readonly></textarea>
-            <div class="draft-actions"><button class="button outline" id="copy-draft" type="button">Copy draft</button><a id="send-draft" class="button primary" hidden>Open email <span aria-hidden="true">↗</span></a></div>
-            <p id="draft-status" class="form-note" role="status" aria-live="polite"></p>
-          </div>
+          <div id="enquiry-form-status" class="submission-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </div>
       </div>
     </section>

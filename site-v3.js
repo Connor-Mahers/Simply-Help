@@ -30,126 +30,80 @@ if (menu && nav) {
     if (e.matches) closeMenu();
   });
 }
-const enquiry = document.getElementById('enquiry-form');
-if (enquiry) {
-  const service = document.getElementById('service-interest');
-  const pkg = document.getElementById('package-interest');
-  const direct = document.getElementById('direct-email');
-  const draft = document.getElementById('draft-text');
-  const send = document.getElementById('send-draft');
-  const panel = document.getElementById('draft-panel');
-  const status = document.getElementById('draft-status');
-  enquiry.hidden = false;
-  if (enabled) {
-    direct.href = 'mailto:' + email;
-    direct.textContent = email;
-    direct.hidden = false;
-    document.getElementById('contact-status').textContent = 'Choose your support needs and prepare a draft email to us.';
-  }
-  // Selecting a service or package fills the relevant field automatically.
+// Preserve the service and pricing card selection behaviour.
+const service = document.getElementById('service-interest');
+const pkg = document.getElementById('package-interest');
+if (service && pkg) {
   document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
     service.value = a.dataset.service;
-    panel.hidden = true;
   }));
   document.querySelectorAll('[data-package]').forEach(a => a.addEventListener('click', () => {
     pkg.value = a.dataset.package;
     if (!service.value) service.value = 'Multiple services';
-    panel.hidden = true;
   }));
-  const prepare = () => {
-    if (!enquiry.reportValidity()) return;
-    const business = document.getElementById('business-name').value.trim();
-    const message = document.getElementById('message').value.trim();
-    draft.value = [
-      'Hello Simply Help,', '',
-      "I'd like to find out more about your support services.",
-      ...(business ? ['Business: ' + business] : []),
-      'Service: ' + service.value,
-      'Package: ' + (pkg.value || 'Not sure yet'),
-      ...(message ? ['', message] : []),
-      '', 'Thank you.'
-    ].join('\n');
-    panel.hidden = false;
-    status.textContent = enabled
-      ? 'Nothing has been sent. Open your email app to review and send the message yourself.'
-      : 'Preview only. Nothing has been sent; our business email is not active yet.';
-    if (enabled) {
-      send.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Simply Help enquiry') + '&body=' + encodeURIComponent(draft.value);
-      send.hidden = false;
-    }
-    draft.focus({preventScroll: true});
-    panel.scrollIntoView({block: 'nearest'});
-  };
-  document.getElementById('prepare').addEventListener('click', prepare);
-  enquiry.addEventListener('submit', e => { e.preventDefault(); prepare(); });
-  enquiry.addEventListener('input', () => { panel.hidden = true; });
-  document.getElementById('copy-draft').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(draft.value);
-      status.textContent = 'Enquiry draft copied.';
-    } catch {
-      draft.focus();
-      draft.select();
-      status.textContent = 'Select and copy the text above.';
-    }
-  });
 }
 
-// Custom quote requests: prepare locally, with no network submission.
-const quoteForm = document.getElementById('quote-form');
-if (quoteForm) {
-  const field = id => document.getElementById('quote-' + id);
-  const value = id => field(id).value.trim();
-  const draft = field('draft-text');
-  const panel = field('draft-panel');
-  const status = field('draft-status');
-  const send = field('send-draft');
-  quoteForm.hidden = false;
-  if (enabled) {
-    field('contact-status').textContent = 'Tell us what you need and prepare a draft quotation request.';
+// Never expose the live forms over an unencrypted public page.
+const securePage = location.protocol === 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const endpoint = 'https://api.web3forms.com/submit';
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function connectForm(formId, infoId, key, subject, successMessage) {
+  const form = document.getElementById(formId);
+  const info = document.getElementById(infoId);
+  const status = document.getElementById(formId + '-status');
+  if (!form || !info || !status) return;
+  if (!enabled || !uuid.test(String(key || '')) || !securePage) {
+    info.textContent = 'Online submissions are not available on this connection yet. Please email contactus@simplyhelp.co.uk directly.';
+    form.hidden = true;
+    return;
   }
-  quoteForm.addEventListener('submit', e => {
+  form.hidden = false;
+  const button = form.querySelector('button[type="submit"]');
+  const buttonText = button.innerHTML;
+  let busy = false;
+  function show(message, state) {
+    status.hidden = false;
+    status.dataset.state = state;
+    status.textContent = message;
+  }
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!quoteForm.reportValidity()) return;
-    const lines = [
-      'Hello Simply Help,', '',
-      "I'd like a free, no-obligation Simply Custom quote.", '',
-      'Name: ' + value('name'),
-      'Email: ' + value('email'),
-      ...(value('organisation') ? ['Organisation: ' + value('organisation')] : []),
-      ...(value('phone') ? ['Phone: ' + value('phone')] : []),
-      'Customer type: ' + value('type'),
-      'Service: ' + value('service'),
-      'Delivery: ' + value('delivery'),
-      ...(value('hours') ? ['Estimated hours / frequency: ' + value('hours')] : []),
-      ...(value('timescale') ? ['Preferred timescale: ' + value('timescale')] : []),
-      '', 'Requirements:', value('requirements'), '', 'Thank you.'
-    ];
-    draft.value = lines.join('\n');
-    panel.hidden = false;
-    status.textContent = enabled
-      ? 'Nothing has been sent. Open your email app to review and send the request yourself.'
-      : 'Preview only. Nothing has been sent; our business email is not active yet.';
-    if (enabled) {
-      send.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Simply Custom quote request') + '&body=' + encodeURIComponent(draft.value);
-      send.hidden = false;
-    }
-    draft.focus({preventScroll: true});
-    panel.scrollIntoView({block: 'nearest'});
-  });
-  quoteForm.addEventListener('input', () => {
-    panel.hidden = true;
-    send.removeAttribute('href');
-    send.hidden = true;
-  });
-  field('copy-draft').addEventListener('click', async () => {
+    if (busy || !form.reportValidity()) return;
+    if (form.querySelector('[name="botcheck"]').checked) return;
+    busy = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    form.setAttribute('aria-busy', 'true');
+    show('Sending your request…', 'pending');
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.access_key = key;
+    data.subject = subject;
+    data.from_name = 'Simply Help website';
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 20000);
     try {
-      await navigator.clipboard.writeText(draft.value);
-      status.textContent = 'Quote request copied.';
+      const response = await fetch(endpoint, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data),
+        signal:abort.signal
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission unsuccessful');
+      form.reset();
+      show(successMessage, 'success');
     } catch {
-      draft.focus();
-      draft.select();
-      status.textContent = 'Select and copy the text above.';
+      show('We couldn’t confirm your submission. Your details are still here; please try again or email contactus@simplyhelp.co.uk directly.', 'error');
+    } finally {
+      clearTimeout(timeout);
+      busy = false;
+      button.disabled = false;
+      button.innerHTML = buttonText;
+      form.removeAttribute('aria-busy');
+      status.focus({preventScroll:true});
+      status.scrollIntoView({block:'nearest'});
     }
   });
 }
+connectForm('enquiry-form','contact-status',config.enquiryFormKey,'Simply Help – General enquiry','Thank you! Your enquiry has been submitted. We’ll be in touch using the email address you provided.');
+connectForm('quote-form','quote-contact-status',config.quoteFormKey,'Simply Help – Bespoke quotation request','Thank you! Your quote request has been submitted. We’ll be in touch to discuss your requirements.');

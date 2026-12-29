@@ -1,7 +1,7 @@
-// Set the email only after you have created and tested the mailbox.
-// Example: businessEmail: "hello@simplyhelp.co.uk"
+// Web3Forms access keys are public form identifiers, not account credentials.
 window.SIMPLY_HELP_CONFIG = Object.freeze({
-  businessEmail: "",
-  // Leave false until the launch checklist and privacy notice are complete.
-  enquiriesEnabled: false
+  businessEmail: "contactus@simplyhelp.co.uk",
+  enquiriesEnabled: true,
+  enquiryFormKey: "62915014-bb14-417a-97c2-d26b3d4cf782",
+  quoteFormKey: "1e22073b-d187-47f2-ac49-81f6bc5d13ad"
 });

@@ -254,3 +254,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--pink);outline-of
   .pricing-grid .price-card.featured{padding:23px}
   .package-benefits{gap:20px}
 }
+
+/* Accessible feedback for live enquiry and quote forms. */
+.submission-status{margin-top:16px;padding:13px 15px;border:1px solid #d7dce3;border-radius:9px;background:#f5f6f8;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.submission-status[data-state="success"]{border-color:#b8d9c4;background:#f0f8f3;color:#205a39}
+.submission-status[data-state="error"]{border-color:#e9b8ba;background:#fff0f0;color:#8a3138}
+.contact-card button:disabled{opacity:.65;cursor:wait}
+.contact-card .form-note a{text-decoration:underline}
